@@ -1,6 +1,6 @@
 import { StyleSheet } from "react-native";
 
-import { Table } from "@/components/table";
+import { Table } from "@/components/table/table";
 import { ThemedView } from "@/components/themed-view";
 import { WrapperView } from "@/components/wrapper-view";
 
