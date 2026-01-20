@@ -26,6 +26,10 @@ npm-debug.*
 yarn-debug.*
 yarn-error.*
 
+# local npm cache/workarounds
+.npm-cache/
+.npmrc
+
 # macOS
 .DS_Store
 *.pem

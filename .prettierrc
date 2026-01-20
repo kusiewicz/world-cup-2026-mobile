@@ -1,0 +1,9 @@
+{
+    "printWidth": 120,
+    "semi": true,
+    "useTabs": false,
+    "singleQuote": true,
+    "plugins": ["prettier-plugin-organize-imports"],
+    "trailingComma": "all"
+  }
+  

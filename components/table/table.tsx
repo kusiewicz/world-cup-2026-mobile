@@ -49,7 +49,17 @@ const dataResult: DataProps[] = [
     bet: "5 - 0",
     score: "0",
   },
-];
+]
+
+const renderItem = ({ item }: { item: DataProps }) => (
+  <TableBodyRow
+    item={item}
+    columns={columns}
+    cellStyle={styles.cell}
+    textStyle={styles.dataCellText}
+  />
+);
+
 
 export const Table = () => {
   return (
@@ -59,17 +69,12 @@ export const Table = () => {
         cellStyle={styles.cell}
         textStyle={styles.columnCellText}
       />
+      {/* Check later if memoization needed */}
       <FlatList
         data={dataResult}
-        renderItem={({ item }) => (
-          <TableBodyRow
-            item={item}
-            columns={columns}
-            cellStyle={styles.cell}
-            textStyle={styles.dataCellText}
-          />
-        )}
+        renderItem={renderItem}
         keyExtractor={(item) => item.match}
+        bounces={false}
       />
     </View>
   );

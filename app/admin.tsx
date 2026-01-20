@@ -1,5 +1,10 @@
 import { ThemedText } from "@/components/themed-text";
+import { Screen } from "@/components/screen";
 
-const Admin = () => <ThemedText>Admin</ThemedText>;
+const Admin = () => (
+  <Screen>
+    <ThemedText>Admin</ThemedText>
+  </Screen>
+);
 
 export default Admin;

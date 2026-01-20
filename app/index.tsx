@@ -1,17 +1,20 @@
 import { StyleSheet } from "react-native";
 
+import { Screen } from "@/components/screen";
 import { Table } from "@/components/table/table";
 import { ThemedView } from "@/components/themed-view";
 import { WrapperView } from "@/components/wrapper-view";
 
 export default function HomeScreen() {
   return (
-    <WrapperView>
-      <ThemedView style={styles.titleContainer}>
-        <Table />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}></ThemedView>
-    </WrapperView>
+    <Screen>
+      <WrapperView>
+        <ThemedView style={styles.titleContainer}>
+          <Table />
+        </ThemedView>
+        <ThemedView style={styles.stepContainer}></ThemedView>
+      </WrapperView>
+    </Screen>
   );
 }
 
@@ -29,6 +32,7 @@ const styles = StyleSheet.create({
   stepContainer: {
     gap: 8,
     marginBottom: 8,
+    padding: 4,
     alignItems: "center",
   },
   reactLogo: {

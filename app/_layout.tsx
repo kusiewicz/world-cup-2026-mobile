@@ -17,7 +17,8 @@ export default function RootLayout() {
 
   return (
     <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
-      <Drawer>
+      <Drawer
+      >
         <Drawer.Screen
           name="index"
           options={{
@@ -68,6 +69,6 @@ export default function RootLayout() {
           }}
         />
       </Drawer>
-    </ThemeProvider>
+    </ThemeProvider >
   );
 }

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { View, type StyleProp, type TextStyle, type ViewStyle } from "react-native";
 
 import { ColumnProps } from "../table";
@@ -25,7 +26,7 @@ export const TableBodyRow = <Row extends object>({
           flex={column.widthFlex}
           cellStyle={cellStyle}
           textStyle={textStyle}
-          content={(item as any)[column.dataKey]}
+          content={item[column.dataKey as keyof Row] as unknown as ReactNode}
         />
       ))}
     </View>
