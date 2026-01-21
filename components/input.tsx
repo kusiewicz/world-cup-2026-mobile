@@ -1,6 +1,6 @@
 import { StyleSheet, TextInput, TextInputProps } from "react-native"
 
-export const Input = ({ value, onChangeText }: TextInputProps) => <TextInput value={value} onChangeText={onChangeText} style={styles.input} />
+export const Input = ({ value, onChangeText, ...rest }: TextInputProps) => <TextInput value={value} onChangeText={onChangeText} style={styles.input} {...rest} />
 
 const styles = StyleSheet.create({
     input: {

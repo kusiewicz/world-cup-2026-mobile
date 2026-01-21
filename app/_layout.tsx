@@ -5,70 +5,46 @@ import {
 } from "@react-navigation/native";
 import "react-native-reanimated";
 
+import { SplashScreenController } from "@/components/splash-screen-controller";
+import { useAuthContext } from "@/hooks/use-auth-context";
 import { useColorScheme } from "@/hooks/use-color-scheme";
-import Drawer from "expo-router/drawer";
+import AuthProvider from "@/providers/auth-provider";
+import { Stack } from "expo-router";
 
 export const unstable_settings = {
   anchor: "(tabs)",
 };
+
+function RootNavigator() {
+  const { isLoggedIn, session } = useAuthContext()
+
+  console.log("isloggedin", isLoggedIn)
+  console.log("session", session)
+
+  return (
+    <Stack>
+      <Stack.Protected guard={isLoggedIn}>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      </Stack.Protected>
+      <Stack.Protected guard={!isLoggedIn}>
+        <Stack.Screen name="login" options={{ headerShown: false }} />
+        <Stack.Screen name="signup" options={{ headerShown: false }} />
+      </Stack.Protected>
+      <Stack.Screen name="+not-found" />
+    </Stack>
+  )
+}
+
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
 
   return (
     <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
-      <Drawer
-      >
-        <Drawer.Screen
-          name="index"
-          options={{
-            drawerLabel: "Home",
-            title: "Home",
-          }}
-        />
-        <Drawer.Screen
-          name="profile"
-          options={{
-            drawerLabel: "Profile",
-            title: "Profile",
-          }}
-        />
-        <Drawer.Screen
-          name="ranking"
-          options={{
-            drawerLabel: "Ranking",
-            title: "Ranking",
-          }}
-        />
-        <Drawer.Screen
-          name="rules"
-          options={{
-            drawerLabel: "Rules",
-            title: "Rules",
-          }}
-        />
-        <Drawer.Screen
-          name="match-days"
-          options={{
-            drawerLabel: "Match days",
-            title: "Match days",
-          }}
-        />
-        <Drawer.Screen
-          name="round-stats"
-          options={{
-            drawerLabel: "Round stats",
-            title: "Round stats",
-          }}
-        />
-        <Drawer.Screen
-          name="admin"
-          options={{
-            drawerLabel: "Admin",
-            title: "Admin",
-          }}
-        />
-      </Drawer>
+      <AuthProvider>
+        <SplashScreenController />
+        <RootNavigator />
+      </AuthProvider>
     </ThemeProvider >
   );
 }
