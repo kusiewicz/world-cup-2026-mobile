@@ -9,17 +9,16 @@ import { SplashScreenController } from "@/components/splash-screen-controller";
 import { useAuthContext } from "@/hooks/use-auth-context";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import AuthProvider from "@/providers/auth-provider";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Stack } from "expo-router";
+import { useState } from "react";
 
 export const unstable_settings = {
   anchor: "(tabs)",
 };
 
 function RootNavigator() {
-  const { isLoggedIn, session } = useAuthContext()
-
-  console.log("isloggedin", isLoggedIn)
-  console.log("session", session)
+  const { isLoggedIn } = useAuthContext()
 
   return (
     <Stack>
@@ -38,13 +37,16 @@ function RootNavigator() {
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
+  const [queryClient] = useState(() => new QueryClient());
 
   return (
     <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
-      <AuthProvider>
-        <SplashScreenController />
-        <RootNavigator />
-      </AuthProvider>
+      <QueryClientProvider client={queryClient}>
+        <AuthProvider>
+          <SplashScreenController />
+          <RootNavigator />
+        </AuthProvider>
+      </QueryClientProvider>
     </ThemeProvider >
   );
 }
