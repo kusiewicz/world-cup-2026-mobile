@@ -1,13 +1,13 @@
 import { Link, Stack } from 'expo-router'
-import { StyleSheet, View } from 'react-native'
+import { StyleSheet, Text, View } from 'react-native'
 
 import { Button } from '@/components/button'
-import { Input } from '@/components/input'
+import { FormTextInput } from '@/components/form-text-input'
 import { ThemedText } from '@/components/themed-text'
 import { ThemedView } from '@/components/themed-view'
 import { supabase } from '@/lib/supabase'
 import { useMutation } from '@tanstack/react-query'
-import { useState } from 'react'
+import { useForm } from 'react-hook-form'
 
 
 interface SignupActionProps {
@@ -25,12 +25,23 @@ const signupAction = async ({ email, password }: SignupActionProps) => {
 }
 
 export default function SignupScreen() {
-    const [email, setEmail] = useState('')
-    const [password, setPassword] = useState('')
+    const {
+        control,
+        handleSubmit,
+        formState: { errors },
+    } = useForm({
+        defaultValues: {
+            email: "",
+            password: "",
+        },
+    })
+
 
     const signupMutation = useMutation({
         mutationFn: signupAction,
     })
+
+    const onSubmit = (data: SignupActionProps) => signupMutation.mutate(data)
 
     return (
         <>
@@ -41,12 +52,24 @@ export default function SignupScreen() {
                     gap: 8,
                     width: '100%'
                 }}>
-                    <Input value={email} onChangeText={setEmail} placeholder='Email' />
-                    <Input value={password} onChangeText={setPassword} placeholder='Password' />
+                    <FormTextInput
+                        control={control}
+                        placeholder="Email"
+                        name="email"
+                    />
+                    {errors.email && <Text>This is required.</Text>}
+
+                    <FormTextInput
+                        control={control}
+                        placeholder="Password"
+                        name="password"
+                    />
+                    {errors.password && <Text>This is required.</Text>}
+
                     <Button
                         variant="primary"
                         isLoading={signupMutation.isPending}
-                        onPress={() => signupMutation.mutate({ email, password })}
+                        onPress={handleSubmit(onSubmit)}
                         title="Submit"
                     />
                     {Boolean(signupMutation.data?.error?.message) && (

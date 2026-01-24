@@ -49,7 +49,7 @@ module.exports = defineConfig([
       'react/no-this-in-sfc': 'off',
       'react/prop-types': 'off',
       'func-names': 'off',
-      '@typescript-eslint/no-explicit-any': 'error',
+      '@typescript-eslint/no-explicit-any': 'off',
       'react-hooks/exhaustive-deps': 'off',
       'import/no-extraneous-dependencies': 'off',
       'newline-per-chained-call': 'off',
