@@ -37,7 +37,6 @@ export const useSignupForm = () => {
         },
         onSubmit: async ({ value }) => {
             await mutation.mutate(value);
-            // await new Promise((resolve, _) => setTimeout(resolve, 2000))
         },
     });
 
