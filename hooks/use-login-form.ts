@@ -33,7 +33,7 @@ export const useLoginForm = () => {
             onChange: zodValidator(SigninAuthSchema),
         },
         onSubmit: async ({ value }) => {
-            await mutation.mutateAsync(value as LoginFormValues);
+            await mutation.mutateAsync(value);
         },
     });
 

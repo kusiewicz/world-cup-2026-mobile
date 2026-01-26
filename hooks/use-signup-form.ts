@@ -13,6 +13,9 @@ const signupAction = async ({ email, password }: SignupFormValues) => {
     const { data, error } = await supabase.auth.signUp({
         email,
         password,
+        options: {
+            emailRedirectTo: "/"
+        }
     });
 
     if (error) throw error;
@@ -33,7 +36,8 @@ export const useSignupForm = () => {
             onChange: zodValidator(SignupAuthSchema),
         },
         onSubmit: async ({ value }) => {
-            await mutation.mutateAsync(value as SignupFormValues);
+            await mutation.mutate(value);
+            // await new Promise((resolve, _) => setTimeout(resolve, 2000))
         },
     });
 

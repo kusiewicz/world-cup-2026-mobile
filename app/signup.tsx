@@ -4,13 +4,9 @@ import { StyleSheet, View } from 'react-native'
 import { ThemedText } from '@/components/themed-text'
 import { ThemedView } from '@/components/themed-view'
 import { useSignupForm } from '@/hooks/use-signup-form'
-import { useStore } from '@tanstack/react-form'
 
 export default function SignupScreen() {
     const { form, error } = useSignupForm()
-    const formErrorMap = useStore(form.store, (state) => state.errorMap)
-
-    console.log(formErrorMap)
 
     return (
         <>
@@ -23,7 +19,7 @@ export default function SignupScreen() {
                 }}>
                     <form.AppForm>
                         <form.AppField name="email">
-                            {(field) => <field.TextInput label="Email" />}
+                            {(field) => <field.TextInput label="Email" autoCapitalize="none" autoCorrect={false} />}
                         </form.AppField>
 
                         <form.AppField name="password">

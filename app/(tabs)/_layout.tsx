@@ -1,14 +1,27 @@
 import "react-native-reanimated";
 
+import { supabase } from "@/lib/supabase";
+import { DrawerContentScrollView, DrawerItemList } from "@react-navigation/drawer";
 import Drawer from "expo-router/drawer";
+import { Text } from "react-native";
 
 export const unstable_settings = {
     anchor: "(tabs)",
 };
 
+const logout = async () => await supabase.auth.signOut()
+
 export default function Layout() {
     return (
         <Drawer
+            drawerContent={(props) => (
+                <>
+                    <DrawerContentScrollView {...props}>
+                        <DrawerItemList {...props} />
+                        <Text onPress={logout}>Sign out</Text>
+                    </DrawerContentScrollView>
+                </>
+            )}
         >
             <Drawer.Screen
                 name="index"
