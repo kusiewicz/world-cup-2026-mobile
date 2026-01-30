@@ -5,9 +5,10 @@ import { useFormContext } from "@/hooks/use-app-form";
 
 interface SubmitButtonProps {
     children: ReactNode;
+    isLoading?: boolean;
 }
 
-export const FormSubmitButton = ({ children }: SubmitButtonProps) => {
+export const FormSubmitButton = ({ children, isLoading: externalIsLoading }: SubmitButtonProps) => {
     const form = useFormContext();
 
     return (
@@ -21,7 +22,7 @@ export const FormSubmitButton = ({ children }: SubmitButtonProps) => {
             {([canSubmit, isPristine, isSubmitting]: any) => (
                 <Button
                     variant="primary"
-                    isLoading={Boolean(isSubmitting)}
+                    isLoading={externalIsLoading ?? Boolean(isSubmitting)}
                     disabled={!canSubmit || isPristine}
                     onPress={() => form.handleSubmit()}
                     title={String(children)}

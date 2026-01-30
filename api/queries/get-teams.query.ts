@@ -1,0 +1,10 @@
+import { supabase } from "@/lib/supabase";
+import { SupabaseQuery } from "@/types";
+
+interface TeamsData {
+    id: string;
+    name: string;
+    countryCode: number;
+}
+
+export const getTeamsQuery = async () => await supabase.from('teams').select() as SupabaseQuery<TeamsData>

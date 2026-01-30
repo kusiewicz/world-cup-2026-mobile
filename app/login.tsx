@@ -1,12 +1,28 @@
 import { Link, Stack } from 'expo-router'
 import { StyleSheet, View } from 'react-native'
 
+import { useLogin } from '@/api/hooks/use-login'
 import { ThemedText } from '@/components/themed-text'
 import { ThemedView } from '@/components/themed-view'
-import { useLoginForm } from '@/hooks/use-login-form'
+import { useAppForm } from '@/hooks/use-app-form'
+import { SigninAuthSchema } from '@/lib/auth-schemas'
+import { zodValidator } from '@/lib/zod-validator'
 
 export default function LoginScreen() {
-    const { form, error } = useLoginForm()
+    const { login, error } = useLogin()
+
+    const form = useAppForm({
+        defaultValues: {
+            email: "",
+            password: "",
+        },
+        validators: {
+            onChange: zodValidator(SigninAuthSchema),
+        },
+        onSubmit: ({ value }) => {
+            login(value);
+        },
+    })
 
     return (
         <>
@@ -38,7 +54,7 @@ export default function LoginScreen() {
                         </form.AppField>
 
                         <form.SubmitButton>Submit</form.SubmitButton>
-                        {error?.message && (
+                        {error && (
                             <form.ErrorField>{error.message}</form.ErrorField>
                         )}
                     </form.AppForm>

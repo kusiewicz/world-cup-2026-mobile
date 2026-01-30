@@ -45,6 +45,14 @@ export default function Layout() {
                 }}
             />
             <Drawer.Screen
+                name="teams"
+                options={{
+                    drawerLabel: "Teams",
+                    title: "Teams",
+                    unmnountOnBlur: true
+                }}
+            />
+            <Drawer.Screen
                 name="rules"
                 options={{
                     drawerLabel: "Rules",

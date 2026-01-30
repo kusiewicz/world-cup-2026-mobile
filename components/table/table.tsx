@@ -1,5 +1,4 @@
 import { FlatList, StyleSheet, View } from "react-native";
-
 import { TableBodyRow } from "./cell/table-body-row";
 import { TableHeaderRow } from "./header/table-header-row";
 
@@ -9,49 +8,8 @@ export interface ColumnProps {
   widthFlex?: number;
 }
 
-export interface DataProps {
-  match: string;
-  result: string;
-  bet: string;
-  score: string;
-}
-
-const columns: ColumnProps[] = [
-  {
-    title: "Match",
-    dataKey: "match",
-    widthFlex: 2,
-  },
-  {
-    dataKey: "result",
-    title: "Result",
-  },
-  {
-    dataKey: "bet",
-    title: "Bet",
-  },
-  {
-    dataKey: "score",
-    title: "Score",
-  },
-];
-
-const dataResult: DataProps[] = [
-  {
-    bet: "5 - 0",
-    result: "4 - 0",
-    score: "0",
-    match: "Polska - Niemce",
-  },
-  {
-    match: "Ukraina - Anglia",
-    result: "4 - 0",
-    bet: "5 - 0",
-    score: "0",
-  },
-]
-
-const renderItem = ({ item }: { item: DataProps }) => (
+// eslint-disable-next-line react/display-name
+const renderItem = (columns: ColumnProps[]) => ({ item }: { item: any }) => (
   <TableBodyRow
     item={item}
     columns={columns}
@@ -60,8 +18,7 @@ const renderItem = ({ item }: { item: DataProps }) => (
   />
 );
 
-
-export const Table = () => {
+export const Table = ({ data, columns }: { data: any, columns: ColumnProps[] }) => {
   return (
     <View style={styles.container}>
       <TableHeaderRow
@@ -71,9 +28,9 @@ export const Table = () => {
       />
       {/* Check later if memoization needed */}
       <FlatList
-        data={dataResult}
-        renderItem={renderItem}
-        keyExtractor={(item) => item.match}
+        data={data}
+        renderItem={renderItem(columns)}
+        keyExtractor={(item) => item.id}
         bounces={false}
       />
     </View>

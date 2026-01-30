@@ -1,7 +1,7 @@
 import { StyleSheet } from "react-native";
 
 import { Screen } from "@/components/screen";
-import { Table } from "@/components/table/table";
+import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
 import { WrapperView } from "@/components/wrapper-view";
 
@@ -10,7 +10,7 @@ export default function HomeScreen() {
     <Screen>
       <WrapperView>
         <ThemedView style={styles.titleContainer}>
-          <Table />
+          <ThemedText>1212312</ThemedText>
         </ThemedView>
         <ThemedView style={styles.stepContainer}></ThemedView>
       </WrapperView>
