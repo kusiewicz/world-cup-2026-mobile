@@ -1,52 +1,39 @@
-import { useAddTeam } from "@/api/hooks/use-add-team";
+
+import { useDeleteTeam } from "@/api/hooks/use-delete-team";
 import { useGetTeams } from "@/api/hooks/use-get-teams";
+import { Button } from "@/components/button";
 import { Screen } from "@/components/screen";
-import { Table } from "@/components/table/table";
-import { ThemedText } from "@/components/themed-text";
-import { useAppForm } from "@/hooks/use-app-form";
-import { AddTeamSchema } from "@/lib/auth-schemas";
-import { zodValidator } from "@/lib/zod-validator";
+import { TeamList } from "@/components/team-list";
+import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { View } from "react-native";
 
 
 export const TeamsScreen = () => {
-    const { data, error } = useGetTeams()
-    const { mutate: addTeam, isLoading: addTeamIsLoading, error: addTeamError } = useAddTeam({})
+    const { data } = useGetTeams()
+    // const { mutate: addTeam, isLoading: addTeamIsLoading, error: addTeamError } = useAddTeam()
+    const { mutate: deleteTeam } = useDeleteTeam()
 
-    console.log({ data, error })
-
-    const form = useAppForm({
-        defaultValues: {
-            name: "",
-            countryCode: "",
-        },
-        validators: {
-            onChange: zodValidator(AddTeamSchema)
-        },
-        onSubmit: ({ value }) => {
-            addTeam(value);
-        },
-    })
-
-    const columns = [
-        {
-            title: "Name",
-            dataKey: 'name'
-        },
-        {
-            title: "Country code",
-            dataKey: 'country_code'
-        }
-    ]
+    // const form = useAppForm({
+    //     defaultValues: {
+    //         name: "",
+    //         countryCode: "",
+    //     },
+    //     validators: {
+    //         onChange: zodValidator(AddTeamSchema)
+    //     },
+    //     onSubmit: ({ value }) => {
+    //         addTeam(value);
+    //     },
+    // })
 
     return (
         <Screen>
-            <ThemedText type="title">Teams</ThemedText>
             <View style={{
+                flex: 1,
                 gap: 8,
                 width: '100%'
             }}>
-                <form.AppForm>
+                {/* <form.AppForm>
                     <form.AppField name="name">
                         {(field) => <field.TextInput label="Name" />}
                     </form.AppField>
@@ -59,13 +46,17 @@ export const TeamsScreen = () => {
                     {addTeamError && (
                         <form.ErrorField>{addTeamError.message}</form.ErrorField>
                     )}
-                </form.AppForm>
-                <View style={{
-                    height: "100%"
-                }}>
-                    <Table data={data} columns={columns} />
+                </form.AppForm> */}
+                <View style={{ flex: 1 }}>
+                    <TeamList data={data || []} onDelete={(id) => deleteTeam(id)} />
                 </View>
-
+                <Button title="Add" variant="ghost" leftAccessory={<MaterialIcons name="add" size={20} color="blue" />} onPress={() => { }} containerStyle={{
+                    alignSelf: "flex-end",
+                    position: "relative",
+                    right: 20
+                }} textStyle={{
+                    color: "blue"
+                }} />
             </View>
         </Screen>
     )

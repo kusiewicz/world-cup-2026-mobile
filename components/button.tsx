@@ -14,7 +14,7 @@ import {
 
 export interface ButtonProps extends Omit<PressableProps, | "style"> {
     title: string;
-    variant?: "primary" | "secondary";
+    variant?: "primary" | "secondary" | "ghost";
     isLoading?: boolean;
     leftAccessory?: ReactNode;
     containerStyle?: StyleProp<ViewStyle>;
@@ -39,7 +39,9 @@ export const Button = ({
             disabled={isDisabled}
             style={({ pressed }) => [
                 styles.base,
-                variant === "primary" ? styles.primary : styles.secondary,
+                variant === "primary" && styles.primary,
+                variant === "secondary" && styles.secondary,
+                variant === "ghost" && styles.ghost,
                 isDisabled && styles.disabled,
                 pressed && !isDisabled && styles.pressed,
                 containerStyle,
@@ -57,7 +59,8 @@ export const Button = ({
                     <Text
                         style={[
                             styles.textBase,
-                            variant === "primary" ? styles.textPrimary : styles.textSecondary,
+                            variant === "primary" && styles.textPrimary,
+                            (variant === "secondary" || variant === "ghost") && styles.textSecondary,
                             textStyle,
                         ]}
                     >
@@ -86,6 +89,11 @@ const styles = StyleSheet.create({
         backgroundColor: "transparent",
         borderWidth: 1,
         borderColor: "#D1D5DB",
+    },
+    ghost: {
+        backgroundColor: "transparent",
+        minHeight: 36,
+        paddingHorizontal: 10,
     },
     pressed: {
         opacity: 0.85,

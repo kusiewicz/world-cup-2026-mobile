@@ -49,7 +49,6 @@ export default function Layout() {
                 options={{
                     drawerLabel: "Teams",
                     title: "Teams",
-                    unmnountOnBlur: true
                 }}
             />
             <Drawer.Screen
